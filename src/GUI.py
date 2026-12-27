@@ -217,14 +217,18 @@ def addSongGUI():
                 continue
 
             contents = [songName]
+            hasPreviousChord = False
             goBack = False
             for i in range(int((len(values) - 1) / 2)):
                 section = reduceWhitespace(values[f"-SECTIONNAME{i}-"])
                 chords = reduceWhitespace(values[f"-CHORDS{i}-"])
 
+                if section:
+                    hasPreviousChord = False
+
                 if chords and not ignoreInvalidChord:
                     for c in chords.split(" "):
-                        if not checkValidChord(c):
+                        if not checkValidChord(c) or (c == "/" and not hasPreviousChord):
                             button = popupWarn(f"Section \"{section}\" includes invalid chord \"{c}\".")
                             if button == "Go Back":
                                 goBack = True
@@ -232,6 +236,8 @@ def addSongGUI():
                             elif button == "Ignore All":
                                 ignoreInvalidChord = True
                                 break
+                        elif c not in {"|", "new", "same", "/"} and not c.startswith("x"):
+                            hasPreviousChord = True
 
                 if goBack:
                     break
