@@ -101,7 +101,7 @@ def songGUI():
         elif button == "Use Next Sunday":
             today = date.today()
             nextSunday = today + timedelta(days=(6 - today.weekday()) % 7)
-            filename = f"{getSetting("CHURCH_NAME")} {nextSunday.strftime('%F')}"
+            filename = f"{getSetting('CHURCH_NAME')} {nextSunday.strftime('%F')}"
             makeNewWindow = True
             songWindow.close()
             continue
@@ -324,7 +324,7 @@ def settingsGUI():
             for key, val in values.items():
                 lowerKey = processSettingKey(key, False)
                 if not val:
-                    popupError(f"Please enter a{"n" if lowerKey[0] in "aeiou" else ""} {lowerKey}.")
+                    popupError(f"Please enter a{'n' if lowerKey[0] in 'aeiou' else ''} {lowerKey}.")
                     validSettings = False
                 if val and ("PATH" in key and not Path(val).is_dir() or
                             "NAME" in key and not checkFileName(val)):
